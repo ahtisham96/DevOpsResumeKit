@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Professional CV Template</title>
+
+    <style>
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
+        :root {
+            --ink: #172033;
+            --muted: #596579;
+            --line: #d8dee8;
+            --accent: #234a78;
+            --paper: #ffffff;
+            --page-width: 210mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 24px;
+            background: #eef1f5;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* ==============================
+           TOOLBAR
+        ============================== */
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            max-width: var(--page-width);
+            margin: 0 auto 16px;
+        }
+
+        .toolbar button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toolbar button.secondary {
+            background: #526174;
+        }
+
+        .help {
+            max-width: var(--page-width);
+            margin: 0 auto 12px;
+            color: #445066;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        /* ==============================
+           CV PAGE
+        ============================== */
+
+        .page {
+            width: var(--page-width);
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 16mm 17mm 14mm;
+            background: var(--paper);
+            box-shadow: 0 3px 18px rgba(20, 35, 55, 0.12);
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+        }
+
+        [contenteditable="true"]:focus {
+            border-radius: 2px;
+            background: #fff8d9;
+            box-shadow: 0 0 0 2px #e9c85c;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        .name {
+            color: var(--ink);
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: 0.2px;
+        }
+
+        .headline {
+            margin-top: 7px;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contact {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 10.5px;
+            line-height: 1.7;
+        }
+
+
+        /* ==============================
+           SECTION STYLES
+        ============================== */
+
+        .rule {
+            margin: 14px 0 15px;
+            border: none;
+            border-top: 2px solid var(--ink);
+        }
+
+        .section {
+            margin-top: 14px;
+        }
+
+        h2 {
+            margin-bottom: 7px;
+            color: var(--accent);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .bottom-rule {
+            margin: 13px 0;
+            border: none;
+            border-top: 1px solid var(--line);
+        }
+
+
+        /* ==============================
+           PROFESSIONAL SUMMARY
+        ============================== */
+
+        .summary {
+            color: #263247;
+            font-size: 10.5px;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+
+        /* ==============================
+           CORE SKILLS
+        ============================== */
+
+        .skills {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .skills td {
+            padding: 2px 0;
+            vertical-align: top;
+            font-size: 10.5px;
+            line-height: 1.5;
+        }
+
+        .skills td:first-child {
+            width: 31%;
+            padding-right: 12px;
+            color: #263247;
+            font-weight: 700;
+        }
+
+
+        /* ==============================
+           PROFESSIONAL EXPERIENCE
+        ============================== */
+
+        .job {
+            margin-top: 11px;
+        }
+
+        .job-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .job-title {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .job-date {
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .job-subtitle {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px;
+            font-style: italic;
+        }
+
+        ul {
+            margin: 5px 0 0 17px;
+            padding: 0;
+            color: #263247;
+            font-size: 10.2px;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        li {
+            margin-bottom: 2px;
+            padding-left: 2px;
+        }
+
+
+        /* ==============================
+           EDUCATION
+        ============================== */
+
+        .education {
+            color: #263247;
+            font-size: 10.5px;
+            line-height: 1.55;
+        }
+
+        .education-item {
+            margin-bottom: 7px;
+        }
+
+        .degree {
+            font-weight: 800;
+        }
+
+        .edu-meta {
+            color: var(--muted);
+        }
+
+
+        /* ==============================
+           CERTIFICATIONS & LANGUAGES
+        ============================== */
+
+        .details,
+        .language-list {
+            color: #263247;
+            font-size: 10.5px;
+            line-height: 1.55;
+        }
+
+
+        /* ==============================
+           PRINT STYLES
+        ============================== */
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+
+            body {
+                padding: 0;
+                background: #ffffff;
+            }
+
+            .toolbar,
+            .help {
+                display: none !important;
+            }
+
+            .page {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                padding: 16mm 17mm 14mm;
+                box-shadow: none;
+            }
+
+            [contenteditable="true"]:focus {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+
+
+        /* ==============================
+           RESPONSIVE STYLES
+        ============================== */
+
+        @media screen and (max-width: 850px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .page {
+                width: 100%;
+                min-height: 0;
+                padding: 28px 24px;
+            }
+
+            .job-head {
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ==============================
+         EDITING TOOLBAR
+    ============================== -->
+
+    <div class="toolbar">
+
+        <button type="button" onclick="saveDraft()">
+            Save Changes
+        </button>
+
+        <button type="button" onclick="downloadHTML()">
+            Download Updated HTML
+        </button>
+
+        <button type="button" onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+        <button type="button" class="secondary" onclick="resetTemplate()">
+            Reset Template
+        </button>
+
+    </div>
+
+
+    <p class="help">
+        <strong>How to use:</strong>
+        Click any text in the CV and start typing.
+        Save Changes stores your edits in this browser.
+        Download Updated HTML saves your edited template.
+        Print / Save as PDF creates a printable CV.
+        Replace all placeholder information before sharing.
+    </p>
+
+
+    <!-- ==============================
+         MAIN CV CONTENT
+    ============================== -->
+
+    <main class="page" id="cv">
+
+
+        <!-- ==============================
+             HEADER / PERSONAL INFORMATION
+        ============================== -->
+
+        <header>
+
+            <div class="name" contenteditable="true">
+                [FULL NAME]
+            </div>
+
+            <div class="headline" contenteditable="true">
+                [TARGET JOB TITLE / PROFESSIONAL HEADLINE]
+            </div>
+
+            <div class="contact" contenteditable="true">
+
+                [City, Country] &nbsp;|&nbsp;
+                [Phone Number] &nbsp;|&nbsp;
+                [Email Address]
+
+                <br>
+
+                LinkedIn: [LinkedIn URL]
+                &nbsp;|&nbsp;
+                GitHub: [GitHub URL]
+
+                <br>
+
+                Website: [Optional — remove this line if not applicable]
+
+            </div>
+
+        </header>
+
+
+        <hr class="rule">
+
+
+        <!-- ==============================
+             PROFESSIONAL SUMMARY
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Professional Summary</h2>
+
+            <p class="summary" contenteditable="true">
+
+                [Write 3–5 concise lines describing your professional
+                background, years of relevant experience, strongest skills,
+                major achievements, and the value you bring.
+
+                Tailor this section to the position you are applying for.]
+
+            </p>
+
+        </section>
+
+
+        <hr class="bottom-rule">
+
+
+        <!-- ==============================
+             CORE SKILLS
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Core Skills</h2>
+
+            <table class="skills">
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 1]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 2]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 3]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 4]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 5]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+                <tr>
+                    <td contenteditable="true">
+                        [Skill Category 6]
+                    </td>
+
+                    <td contenteditable="true">
+                        [Add relevant tools, technologies, or skills]
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <hr class="bottom-rule">
+
+
+        <!-- ==============================
+             PROFESSIONAL EXPERIENCE
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Professional Experience</h2>
+
+
+            <!-- CURRENT / MOST RECENT JOB -->
+
+            <article class="job">
+
+                <div class="job-head">
+
+                    <div class="job-title" contenteditable="true">
+                        [JOB TITLE] — [COMPANY NAME]
+                    </div>
+
+                    <div class="job-date" contenteditable="true">
+                        [MMM YYYY – Present]
+                    </div>
+
+                </div>
+
+
+                <div class="job-subtitle" contenteditable="true">
+                    [City, Country] |
+                    [Optional project, client, or team detail]
+                </div>
+
+
+                <ul contenteditable="true">
+
+                    <li>
+                        [Start with a strong action verb.
+                        Describe what you did, which tools you used,
+                        and the outcome.]
+                    </li>
+
+                    <li>
+                        [Add a responsibility or achievement
+                        relevant to the target position.]
+                    </li>
+
+                    <li>
+                        [Include measurable results where possible,
+                        such as time saved, costs reduced,
+                        or performance improved.]
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+            <!-- PREVIOUS JOB -->
+
+            <article class="job">
+
+                <div class="job-head">
+
+                    <div class="job-title" contenteditable="true">
+                        [PREVIOUS JOB TITLE] — [COMPANY NAME]
+                    </div>
+
+                    <div class="job-date" contenteditable="true">
+                        [MMM YYYY – MMM YYYY]
+                    </div>
+
+                </div>
+
+
+                <div class="job-subtitle" contenteditable="true">
+                    [City, Country] |
+                    [Optional project, client, or team detail]
+                </div>
+
+
+                <ul contenteditable="true">
+
+                    <li>
+                        [Describe a key responsibility or achievement.]
+                    </li>
+
+                    <li>
+                        [Describe another relevant contribution,
+                        technology, or result.]
+                    </li>
+
+                    <li>
+                        [Add another bullet or remove this one if unnecessary.]
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+            <!--
+                ADDING MORE JOBS:
+
+                Copy one complete <article class="job"> block above.
+                Paste it here and update its information.
+            -->
+
+        </section>
+
+
+        <hr class="bottom-rule">
+
+
+        <!-- ==============================
+             EDUCATION
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Education</h2>
+
+            <div class="education" contenteditable="true">
+
+
+                <div class="education-item">
+
+                    <div class="degree">
+                        [Degree / Qualification]
+                    </div>
+
+                    <div class="edu-meta">
+                        [Institution Name] |
+                        [City, Country] |
+                        [Graduation Year]
+                    </div>
+
+                </div>
+
+
+                <div class="education-item">
+
+                    <div class="degree">
+                        [Degree / Qualification]
+                    </div>
+
+                    <div class="edu-meta">
+                        [Institution Name] |
+                        [City, Country] |
+                        [Graduation Year]
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <hr class="bottom-rule">
+
+
+        <!-- ==============================
+             CERTIFICATIONS
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Certifications</h2>
+
+            <div class="details" contenteditable="true">
+
+                [Certification Name] —
+                [Issuing Organization] ([Year])
+
+                <br>
+
+                [Add another certification, or remove this section
+                if not applicable.]
+
+            </div>
+
+        </section>
+
+
+        <hr class="bottom-rule">
+
+
+        <!-- ==============================
+             LANGUAGES
+        ============================== -->
+
+        <section class="section">
+
+            <h2>Languages</h2>
+
+            <div class="language-list" contenteditable="true">
+
+                [Language 1] — [Proficiency Level]
+
+                <br>
+
+                [Language 2] — [Proficiency Level]
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT FUNCTIONS
+    ============================== -->
+
+    <script>
+
+        const STORAGE_KEY = "editable-cv-template-v1";
+
+        const cv = document.getElementById("cv");
+
+
+        /* SAVE CV CHANGES IN BROWSER */
+
+        function saveDraft() {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                cv.innerHTML
+            );
+
+            alert("Your CV changes have been saved.");
+
+        }
+
+
+        /* DOWNLOAD UPDATED HTML FILE */
+
+        function downloadHTML() {
+
+            const fullHTML =
+                "<!DOCTYPE html>\n" +
+                document.documentElement.outerHTML;
+
+            const blob = new Blob(
+                [fullHTML],
+                {
+                    type: "text/html;charset=utf-8"
+                }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download = "my-updated-cv.html";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            URL.revokeObjectURL(url);
+
+        }
+
+
+        /* RESET CV TO ORIGINAL TEMPLATE */
+
+        function resetTemplate() {
+
+            const confirmed = confirm(
+                "Reset the CV to the original blank template? " +
+                "This will discard saved edits in this browser."
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            localStorage.removeItem(STORAGE_KEY);
+
+            location.reload();
+
+        }
+
+
+        /* RESTORE PREVIOUSLY SAVED CHANGES */
+
+        window.addEventListener("DOMContentLoaded", () => {
+
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (saved) {
+
+                cv.innerHTML = saved;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
